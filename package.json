@@ -3,7 +3,7 @@
   "private": true,
   "version": "1.0.0",
   "description": "Uniformes Mariano's - login SPA (API serverless para Vercel)",
-  "engines": { "node": "20.x" },
+  "engines": { "node": "26.x" },
   "dependencies": {
     "bcryptjs": "2.4.3",
     "mysql2": "3.11.3"
