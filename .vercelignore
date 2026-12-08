@@ -1,0 +1,9 @@
+# Nada de PHP, credenciales ni datos de usuarios en el despliegue
+*.php
+api/*.php
+api/*.json
+schema.sql
+*.sql
+.env*
+node_modules
+README-perfiles-SP2.md
