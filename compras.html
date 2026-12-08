@@ -107,6 +107,7 @@
     <script src="https://cdn.jsdelivr.net/npm/jquery@3.5.1/dist/jquery.slim.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js"></script>
 
+    <script src="CONTROLER/local-store.js"></script>
     <script>
         //Muestra el nombre del usuario logueado en el encabezado
         var usuario = localStorage.getItem('usuarioLogueado');
@@ -114,31 +115,39 @@
             document.getElementById('header-user-name').innerText = 'Bienvenido, ' + usuario;
         }
 
-        //Pide el historial de compras a la base de datos y arma la tabla
+        function esc(t) {
+            var d = document.createElement('div');
+            d.textContent = t;
+            return d.innerHTML;
+        }
+
+        // Arma una fila de la tabla; el color de la etiqueta depende de si ya fue entregado
+        function fila(compra) {
+            var clase = (compra.estado == 'Entregado') ? 'badge-success' : 'badge-warning';
+            return '<tr>' +
+                '<td>' + esc(compra.pedido_id) + '</td>' +
+                '<td>' + esc(compra.fecha) + '</td>' +
+                '<td>' + esc(compra.articulos) + '</td>' +
+                '<td>' + esc(compra.total) + '</td>' +
+                '<td><span class="badge ' + clase + '">' + esc(compra.estado) + '</span></td>' +
+                '</tr>';
+        }
+
+        var cuerpo = document.getElementById('cuerpoCompras');
+
+        // Compras guardadas en este dispositivo (modo local)
+        var locales = LocalDB.compras(usuario || 'Invitado');
+        cuerpo.innerHTML = locales.map(fila).join('');
+
+        // Historial de la base de datos; si el servidor no responde (p. ej. Vercel sin PHP) se omite
         fetch('obtenerCompras.php')
             .then(res => res.json())
             .then(data => {
-                console.log(data);
-                var cuerpo = document.getElementById('cuerpoCompras');
-                var filas = '';
-
-                //Recorremos cada compra recibida desde SQL
-                for (var i = 0; i < data.length; i++) {
-                    var compra = data[i];
-                    //El color de la etiqueta de estado depende de si ya fue entregado
-                    var clase = (compra.estado == 'Entregado') ? 'badge-success' : 'badge-warning';
-
-                    filas += '<tr>' +
-                        '<td>' + compra.pedido_id + '</td>' +
-                        '<td>' + compra.fecha + '</td>' +
-                        '<td>' + compra.articulos + '</td>' +
-                        '<td>' + compra.total + '</td>' +
-                        '<td><span class="badge ' + clase + '">' + compra.estado + '</span></td>' +
-                        '</tr>';
+                if (Array.isArray(data)) {
+                    cuerpo.innerHTML = locales.map(fila).join('') + data.map(fila).join('');
                 }
-
-                cuerpo.innerHTML = filas;
-            });
+            })
+            .catch(function () { /* sin servidor: solo las compras locales */ });
     </script>
     <script src="CONTROLER/carrito.js"></script>
     <script src="CONTROLER/pwa.js"></script>

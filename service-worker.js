@@ -1,7 +1,7 @@
 // Service worker de Uniformes Mariano's (misma mecánica que Parcial3/segunda:
 // install -> precache, activate -> limpia cachés viejas, fetch -> caché).
 // Cambia la versión cada vez que modifiques un archivo precacheado.
-const CACHE_NAME = 'uniformes-pwa-v1';
+const CACHE_NAME = 'uniformes-pwa-v2';
 const ASSETS = [
     './',
     './index.html',
@@ -18,6 +18,7 @@ const ASSETS = [
     './CSS/perfil.css',
     './CONTROLER/pwa.js',
     './CONTROLER/carrito.js',
+    './CONTROLER/local-store.js',
     './CONTROLER/tienda.js',
     './CONTROLER/controler.js',
     './CONTROLER/perfil.js',

@@ -7,6 +7,11 @@ const mysql = require('mysql2/promise');
 
 let pool = null;
 function conexionBD() {
+    if (!process.env.DB_HOST) {
+        const e = new Error('Base de datos no configurada.');
+        e.code = 'SIN_BD';
+        throw e;
+    }
     if (!pool) {
         pool = mysql.createPool({
             host: process.env.DB_HOST,
@@ -54,7 +59,14 @@ module.exports = async (req, res) => {
         return res.status(400).json('Datos incompletos');
     }
 
-    const conn = await conexionBD().getConnection();
+    let conn;
+    try {
+        conn = await conexionBD().getConnection();
+    } catch (e) {
+        // Sin base de datos: el frontend guarda la compra en modo local
+        console.error('carrito sin BD:', e.code);
+        return res.status(503).json({ sinBD: true });
+    }
     try {
         await conn.beginTransaction();
         for (const it of items) {

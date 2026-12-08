@@ -18,6 +18,12 @@ const DURACION_SESION = 60 * 60 * 8; // 8 horas, en segundos
 // Pool reutilizable entre invocaciones "calientes" de la función.
 let pool = null;
 function conexionBD() {
+    // Sin DB_HOST no hay base de datos: el frontend pasa a modo local (localStorage).
+    if (!process.env.DB_HOST) {
+        const e = new Error('Base de datos no configurada.');
+        e.code = 'SIN_BD';
+        throw e;
+    }
     if (!pool) {
         pool = mysql.createPool({
             host: process.env.DB_HOST,
@@ -210,6 +216,12 @@ module.exports = async (req, res) => {
             default: return error(res, 'Accion no reconocida o no especificada', 404);
         }
     } catch (e) {
+        // Base de datos ausente o inalcanzable (errores de mysql2/red llevan e.code):
+        // 503 + sinBD para que el frontend use el modo local.
+        if (e && typeof e.code === 'string' && e.code !== 'ERR_ASSERTION') {
+            console.error('auth sin BD:', e.code);
+            return res.status(503).json({ success: false, sinBD: true, error: 'Base de datos no disponible.' });
+        }
         // No se filtra el detalle al cliente; queda en los logs de Vercel.
         console.error('auth error:', e);
         return error(res, 'Error interno del servidor.', 500);

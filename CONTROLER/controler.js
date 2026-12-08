@@ -51,10 +51,14 @@
         try {
             result = await response.json();
         } catch (e) {
-            throw new Error('El servidor no respondió correctamente. ¿Está corriendo PHP?');
+            const err = new Error('El servidor no respondió correctamente. ¿Está corriendo PHP?');
+            err.sinBD = true; // sin backend utilizable -> modo local
+            throw err;
         }
         if (!response.ok || !result.success) {
-            throw new Error(result.error || 'Error al procesar la solicitud.');
+            const err = new Error(result.error || 'Error al procesar la solicitud.');
+            err.sinBD = !!result.sinBD;
+            throw err;
         }
         return result;
     }
@@ -93,6 +97,7 @@
             state.isAuthenticated = false;
             state.usuarioActual = null;
             limpiarSesionLocal();
+            if (window.LocalDB) window.LocalDB.logout();
             window.location.hash = '#/login';
             return;
         }
@@ -119,8 +124,15 @@
             state.isAuthenticated = true;
             state.usuarioActual = result.data;
         } catch (e) {
-            // Sin sesión activa (o sin servidor): se muestra el login.
-            limpiarSesionLocal();
+            // Sin sesión en el servidor: ¿hay una sesión en modo local en este dispositivo?
+            const local = window.LocalDB && window.LocalDB.sesion();
+            if (local && e.sinBD) {
+                state.isAuthenticated = true;
+                state.usuarioActual = local;
+            } else {
+                limpiarSesionLocal();
+                if (window.LocalDB) window.LocalDB.logout();
+            }
         } finally {
             handleRouting();
         }
@@ -138,7 +150,14 @@
             // urlencoded en vez de FormData (multipart): la función serverless de Vercel
             // lo parsea sin librerías extra y api/auth.php lo lee igual en $_POST.
             const datos = new URLSearchParams(new FormData(form));
-            const result = await llamarApi(action, { method: 'POST', body: datos });
+            let result;
+            try {
+                result = await llamarApi(action, { method: 'POST', body: datos });
+            } catch (error) {
+                // Sin base de datos en el servidor: cuentas y sesión se guardan en este dispositivo
+                if (!error.sinBD || !window.LocalDB) throw error;
+                result = await window.LocalDB[action](Object.fromEntries(new FormData(form)));
+            }
             alExito(result);
         } catch (error) {
             mostrarMensaje(error.message, false);
