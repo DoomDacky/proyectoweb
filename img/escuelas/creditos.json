@@ -1,0 +1,113 @@
+{
+  "descripcion": "Logos de escuelas usados como foto de perfil en perfil.html (NUEVO SP2). Descargados de Wikimedia Commons como PNG de 400-500px; los logos son marcas de cada institución y se usan solo con fines educativos en este proyecto escolar.",
+  "logos": [
+    {
+      "archivo": "Escuela0.png",
+      "nombre": "SEP - Escuelas Públicas",
+      "nivel": "Kinder / Primaria / Secundaria",
+      "archivoCommons": "SEP Logo (2024).png",
+      "fuente": "https://commons.wikimedia.org/wiki/File:SEP_Logo_(2024).png",
+      "licencia": "CC0",
+      "autor": "Gobierno de México"
+    },
+    {
+      "archivo": "Escuela1.png",
+      "nombre": "Secretaría de Educación Jalisco",
+      "nivel": "Kinder / Primaria / Secundaria",
+      "archivoCommons": "Secretaría de Educación de Jalisco (2024-30).svg",
+      "fuente": "https://commons.wikimedia.org/wiki/File:Secretar%C3%ADa_de_Educaci%C3%B3n_de_Jalisco_(2024-30).svg",
+      "licencia": "CC BY 4.0",
+      "autor": "Gobierno de Jalisco"
+    },
+    {
+      "archivo": "Escuela2.png",
+      "nombre": "DIF Jalisco (CAIC / Preescolar)",
+      "nivel": "Kinder",
+      "archivoCommons": "Logo del DIF Jalisco.svg",
+      "fuente": "https://commons.wikimedia.org/wiki/File:Logo_del_DIF_Jalisco.svg",
+      "licencia": "CC BY 4.0",
+      "autor": "DIF Jalisco"
+    },
+    {
+      "archivo": "Escuela3.png",
+      "nombre": "DIF Nacional",
+      "nivel": "Kinder",
+      "archivoCommons": "DIF logo.svg",
+      "fuente": "https://commons.wikimedia.org/wiki/File:DIF_logo.svg",
+      "licencia": "Public domain",
+      "autor": "Eddo"
+    },
+    {
+      "archivo": "Escuela4.png",
+      "nombre": "Escuelas de Tlaquepaque",
+      "nivel": "Primaria / Secundaria",
+      "archivoCommons": "Escudo Tlaquepaque Jalisco.svg",
+      "fuente": "https://commons.wikimedia.org/wiki/File:Escudo_Tlaquepaque_Jalisco.svg",
+      "licencia": "Public domain",
+      "autor": "Unknown authorUnknown author"
+    },
+    {
+      "archivo": "Escuela5.png",
+      "nombre": "Universidad de Guadalajara (Prepas)",
+      "nivel": "Preparatoria",
+      "archivoCommons": "Escudo de la Universidad de Guadalajara (México).jpg",
+      "fuente": "https://commons.wikimedia.org/wiki/File:Escudo_de_la_Universidad_de_Guadalajara_(M%C3%A9xico).jpg",
+      "licencia": "Public domain",
+      "autor": "UDG"
+    },
+    {
+      "archivo": "Escuela6.png",
+      "nombre": "CONALEP",
+      "nivel": "Preparatoria",
+      "archivoCommons": "Logo del CONALEP.svg",
+      "fuente": "https://commons.wikimedia.org/wiki/File:Logo_del_CONALEP.svg",
+      "licencia": "CC BY-SA 4.0",
+      "autor": "AdrianGEs"
+    },
+    {
+      "archivo": "Escuela7.png",
+      "nombre": "Colegio de Bachilleres",
+      "nivel": "Preparatoria",
+      "archivoCommons": "Colegio de Bachilleres Logo.svg",
+      "fuente": "https://commons.wikimedia.org/wiki/File:Colegio_de_Bachilleres_Logo.svg",
+      "licencia": "CC BY-SA 4.0",
+      "autor": "MI GENERAL ZAPATA"
+    },
+    {
+      "archivo": "Escuela8.png",
+      "nombre": "Tecnológico Nacional de México",
+      "nivel": "Preparatoria",
+      "archivoCommons": "Tecnologico Nacional de Mexico.svg",
+      "fuente": "https://commons.wikimedia.org/wiki/File:Tecnologico_Nacional_de_Mexico.svg",
+      "licencia": "Public domain",
+      "autor": "National Technology of Mexico"
+    },
+    {
+      "archivo": "Escuela9.png",
+      "nombre": "ITESO",
+      "nivel": "Preparatoria",
+      "archivoCommons": "Logo del ITESO.svg",
+      "fuente": "https://commons.wikimedia.org/wiki/File:Logo_del_ITESO.svg",
+      "licencia": "Public domain",
+      "autor": "Instituto Tecnológico y de Estudios Superiores de Occidente"
+    },
+    {
+      "archivo": "Escuela10.png",
+      "nombre": "Tec de Monterrey (Prepa Tec)",
+      "nivel": "Preparatoria",
+      "archivoCommons": "Logo del ITESM.svg",
+      "fuente": "https://commons.wikimedia.org/wiki/File:Logo_del_ITESM.svg",
+      "licencia": "Public domain",
+      "autor": "Instituto Tecnológico y de Estudios Superiores de Monterrey"
+    },
+    {
+      "archivo": "Escuela11.png",
+      "nombre": "Universidad Panamericana",
+      "nivel": "Preparatoria",
+      "archivoCommons": "Logo de la Universidad Panamericana.svg",
+      "fuente": "https://commons.wikimedia.org/wiki/File:Logo_de_la_Universidad_Panamericana.svg",
+      "licencia": "CC0",
+      "autor": "http://www.up.edu.mx/"
+    }
+  ]
+}

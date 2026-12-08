@@ -1,0 +1,285 @@
+/* ============================================================================
+   NUEVO (SP2 - Perfiles): Estilos de la interfaz reactiva de perfiles.
+   Copiado de SP1.4_web2/css/estilos.css con dos cambios generales:
+     1) Todas las reglas se anidan bajo #app para NO chocar con Bootstrap 4,
+        que ya define .card, .card-header, .card-body, .btn-primary, button,
+        label, hr, .input-group, etc.
+     2) La paleta usa el azul rey (#004182) de Uniformes Mariano's.
+   Los cambios puntuales están marcados con "MODIFICADO (SP2)" o "NUEVO (SP2)".
+   ============================================================================ */
+
+/* Variables globales: colores reutilizables en todo el CSS */
+#app {
+    --primary-color: #004182;      /* MODIFICADO (SP2): Azul rey de Uniformes Mariano's (antes #2563eb) */
+    --primary-hover: #1463b2;      /* MODIFICADO (SP2): Azul más claro para hover (antes #1d4ed8) */
+    --bg-color: #f8fafc;           /* Color de fondo general */
+    --text-color: #1e293b;         /* Color de texto */
+    --card-bg: #ffffff;            /* Fondo de tarjetas */
+    --border-color: #e2e8f0;       /* Color de bordes */
+}
+
+/* --- NAVEGACIÓN DE LA SPA --- */
+/* MODIFICADO (SP2): la barra superior la aporta Bootstrap (nav nav-tabs); solo ajustamos colores */
+#app #main-nav .nav-link {
+    color: #64748b;
+    font-weight: 500;
+}
+
+#app #main-nav .nav-link.active {
+    color: var(--primary-color);
+    font-weight: 700;
+}
+
+/* --- SISTEMA DE ENRUTAMIENTO SPA --- */
+#app .view-module {
+    display: none; /* Oculta todas las vistas por defecto */
+    animation: fadeIn 0.4s ease-in-out;
+}
+
+#app .view-module.active {
+    display: block; /* Solo muestra la vista activa */
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* --- CONTENEDORES PRINCIPALES --- */
+#app .view-create-profile {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    padding: 0;            /* MODIFICADO (SP2): el .container de Bootstrap ya da el margen (antes 2rem) */
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+#app .form-container, #app .card-container {
+    width: 100%;
+}
+
+/* --- FORMULARIO --- */
+/* ELIMINADO (SP2): las reglas de .input-group-row (fila de la búsqueda en GitHub) ya no se usan */
+#app .input-group {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 1rem;
+}
+
+#app label {
+    font-size: 0.9rem;
+    font-weight: 600;
+    margin-bottom: 0.3rem;
+    color: #475569;
+}
+
+/* MODIFICADO (SP2): se agrega "select" para el nuevo campo de nivel escolar */
+#app input[type="text"], #app textarea, #app select {
+    padding: 0.6rem;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    font-family: inherit;
+    width: 100%;
+}
+
+#app input[type="color"] {
+    width: 100%;
+    height: 40px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+#app hr {
+    border: 0;
+    height: 1px;
+    background-color: var(--border-color);
+    margin: 1.5rem 0;
+}
+
+/* --- BOTONES --- */
+#app button {
+    padding: 0.6rem 1.2rem;
+    border: none;
+    border-radius: 6px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+#app .btn-primary {
+    background-color: var(--primary-color);
+    color: white;
+    width: 100%;
+}
+
+#app .btn-primary:hover {
+    background-color: var(--primary-hover);
+}
+
+#app .btn-secondary {
+    background-color: #e2e8f0;
+    color: var(--text-color);
+}
+
+#app .btn-secondary:hover {
+    background-color: #cbd5e1;
+}
+
+/* --- TARJETA DE PERFIL --- */
+#app .card {
+    background: var(--card-bg);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+    text-align: center;
+    transition: all 0.3s ease;
+    border: 1px solid var(--border-color);
+}
+
+#app .card-header {
+    height: 120px;
+    background-color: #004182;   /* MODIFICADO (SP2): azul rey (antes #3b82f6) */
+    transition: background-color 0.3s ease;
+    padding: 0;                  /* NUEVO (SP2): anula el padding/borde que Bootstrap pone a .card-header */
+    border-bottom: 0;
+}
+
+/* --- SELECTOR DE AVATARES (LOGOS DE ESCUELAS) --- */
+#app .avatar-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(64px, 1fr)); /* MODIFICADO (SP2): 64px para que se aprecien los logos (antes 50px) */
+    gap: 10px;
+    margin-top: 0.5rem;
+}
+
+#app .avatar-option {
+    width: 100%;
+    aspect-ratio: 1;
+    border-radius: 12px;         /* MODIFICADO (SP2): cuadrado redondeado en vez de círculo, los logos se ven completos */
+    object-fit: contain;         /* MODIFICADO (SP2): contain en vez de cover para no recortar los logos */
+    background-color: white;     /* NUEVO (SP2): fondo blanco para logos con transparencia */
+    padding: 4px;                /* NUEVO (SP2): aire alrededor del logo */
+    cursor: pointer;
+    border: 3px solid transparent;
+    transition: transform 0.2s, border-color 0.2s;
+}
+
+#app .avatar-option:hover {
+    transform: scale(1.1);
+}
+
+#app .avatar-option.selected {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 10px rgba(0, 65, 130, 0.3); /* MODIFICADO (SP2): sombra azul rey */
+}
+
+#app .avatar {
+    width: 100px;
+    height: 100px;
+    border-radius: 12px;         /* MODIFICADO (SP2): cuadrado redondeado en vez de círculo */
+    border: 4px solid white;
+    margin-top: -50px;
+    background-color: white;
+    object-fit: contain;         /* MODIFICADO (SP2): contain para no recortar los logos */
+    padding: 4px;                /* NUEVO */
+    align-self: center;          /* NUEVO (SP2): .card de Bootstrap es flex-column, esto centra el logo */
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15); /* NUEVO (SP2): separa el logo del encabezado de color */
+}
+
+#app .card-body {
+    padding: 1.5rem;
+}
+
+#app #name-preview {
+    font-size: 1.4rem;
+    margin-bottom: 0.5rem;
+}
+
+#app #bio-preview {
+    font-size: 0.95rem;
+    color: #64748b;
+}
+
+/* NUEVO (SP2): etiquetas de escuela y nivel escolar en la tarjeta */
+#app .card-escuela {
+    display: block;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--primary-color);
+    margin-bottom: 0.3rem;
+}
+
+#app .card-nivel {
+    display: inline-block;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: #475569;
+    background-color: #e2e8f0;
+    border-radius: 999px;
+    padding: 0.2rem 0.7rem;
+    margin-bottom: 0.6rem;
+}
+
+/* NUEVO (SP2): nombre de la escuela seleccionada debajo del selector de logos */
+#app .escuela-seleccionada {
+    display: block;
+    font-size: 0.85rem;
+    color: #475569;
+    margin-top: 0.5rem;
+}
+
+/* --- ESTILOS DE LA GALERÍA --- */
+#app .gallery-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 0 1.5rem 0;       /* MODIFICADO (SP2): sin margen lateral, lo da el .container (antes 2rem) */
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+#app .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(260px, 100%), 1fr)); /* MODIFICADO (móvil): min(...,100%) evita desbordar en pantallas angostas. MODIFICADO (SP2): 260px, el main es más angosto por la barra lateral (antes 300px) */
+    gap: 2rem;
+    padding: 0;                  /* MODIFICADO (SP2): antes 0 2rem 2rem 2rem */
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+#app .gallery-grid .card {
+    width: 100%;
+}
+
+/* MENSAJES DE ESTADO (Cargando, Éxito, Error) */
+#app .status-msg {
+    display: block;
+    font-size: 0.85rem;
+    margin-top: 0.5rem;
+}
+
+#app .status-loading { color: #64748b; }
+#app .status-success { color: #16a34a; }
+#app .status-error { color: #dc2626; }
+
+/* DISEÑO ADAPTABLE (RESPONSIVE) */
+@media (min-width: 768px) {
+    #app .view-create-profile {
+        flex-direction: row;
+        align-items: flex-start;
+    }
+
+    #app .form-container {
+        flex: 1;
+        position: sticky;
+        top: 2rem;
+    }
+
+    #app .card-container {
+        flex: 1;
+    }
+}

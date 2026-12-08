@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Secundaria - Uniformes Mariano's</title>
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#004182">
+    <link rel="icon" href="img/icon-192.png">
+    <link rel="apple-touch-icon" href="img/icon-192.png">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css">
+    <style>
+        .bg-azul-rey {
+            background-color: #004182;
+        }
+        .logo-header {
+            width: 80px;
+            height: auto;
+            object-fit: contain;
+        }
+        .modelo-img {
+            width: 100%;
+            height: 240px;
+            object-fit: cover;
+        }
+    </style>
+</head>
+<body class="bg-light text-dark">
+    <header class="bg-azul-rey text-white py-3">
+        <div class="container d-flex align-items-center">
+            <img src="img/LogoLocal.png" class="logo-header mr-3 rounded" alt="Logo" onerror="this.style.display='none'">
+            <div>
+                <h1 class="display-4" style="font-size: 2rem;">Uniformes Mariano's</h1>
+                <p class="lead mb-0" id="header-user-name" style="font-size: 1rem;">Bienvenido, Usuario</p>
+            </div>
+        </div>
+    </header>
+
+    <nav class="navbar navbar-expand-lg navbar-dark bg-azul-rey shadow-sm border-top border-secondary">
+        <div class="container">
+            <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNav"
+                aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav mr-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">Inicio</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="dashboard.html">Tu perfil</a>
+                    </li>
+                </ul>
+                <ul class="navbar-nav ml-auto">
+                    <li class="nav-item">
+                        <!-- MODIFICADO (SP2): #/logout cierra la sesión en el servidor antes de volver al login -->
+                        <a class="btn btn-outline-light font-weight-bold" href="login.html#/logout">Cerrar Sesión</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container my-5">
+        <div class="row">
+            <!-- Panel Izquierdo -->
+            <aside class="col-md-3 mb-4">
+                <div class="bg-white p-3 rounded shadow-sm border-left border-primary">
+                    <h3 class="h5 border-bottom pb-2 text-secondary">Tienda</h3>
+                    <div class="list-group mb-4">
+                        <a href="kinder.html" class="list-group-item list-group-item-action">Kinder</a>
+                        <a href="primaria.html" class="list-group-item list-group-item-action">Primaria</a>
+                        <a href="secundaria.html" class="list-group-item list-group-item-action active">Secundaria</a>
+                    </div>
+                    <h3 class="h5 border-bottom pb-2 text-secondary">Cuenta</h3>
+                    <div class="list-group">
+                        <a href="carrito.html" class="list-group-item list-group-item-action">Mi Carrito</a>
+                        <a href="compras.html" class="list-group-item list-group-item-action">Mis Compras</a>
+                        <!-- NUEVO (SP2): enlace a la interfaz reactiva de perfiles (perfil.html) -->
+                        <a href="perfil.html" class="list-group-item list-group-item-action">Mi Perfil</a>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- Contenido Principal -->
+            <main class="col-md-9">
+                <div class="bg-white p-4 rounded shadow-sm mb-4">
+                    <h2 class="h3 text-secondary border-bottom pb-2">Sección Secundaria</h2>
+                    <p class="mt-3 mb-0">Estos son nuestros 3 modelos de uniformes para el nivel secundaria. Elige tu favorito y presiona <strong>Comprar</strong> para agregarlo a tu carrito.</p>
+                </div>
+
+                <div class="row">
+                    <!-- Modelo 1 -->
+                    <div class="col-md-4 mb-4">
+                        <div class="card shadow-sm h-100">
+                            <img src="img/imgSecu.jpeg" class="modelo-img card-img-top" alt="Uniforme Diario Secundaria">
+                            <div class="card-body text-center d-flex flex-column">
+                                <h5 class="card-title text-primary">Uniforme Diario Secundaria</h5>
+                                <p class="card-text"><small class="text-muted">Uso diario, cómodo y resistente</small></p>
+                                <p class="h5 text-dark mt-auto">$380.00 MXN</p>
+                                <button type="button" class="btn btn-primary btn-block"
+                                    data-nivel="Secundaria" data-modelo="Uniforme Diario Secundaria" data-precio="380"
+                                    onclick="abrirCompra(this)">Comprar</button>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Modelo 2 -->
+                    <div class="col-md-4 mb-4">
+                        <div class="card shadow-sm h-100">
+                            <img src="img/imgSecu2.jpg" class="modelo-img card-img-top" alt="Uniforme de Gala Secundaria">
+                            <div class="card-body text-center d-flex flex-column">
+                                <h5 class="card-title text-primary">Uniforme de Gala Secundaria</h5>
+                                <p class="card-text"><small class="text-muted">Para ceremonias y eventos</small></p>
+                                <p class="h5 text-dark mt-auto">$450.00 MXN</p>
+                                <button type="button" class="btn btn-primary btn-block"
+                                    data-nivel="Secundaria" data-modelo="Uniforme de Gala Secundaria" data-precio="450"
+                                    onclick="abrirCompra(this)">Comprar</button>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Modelo 3 -->
+                    <div class="col-md-4 mb-4">
+                        <div class="card shadow-sm h-100">
+                            <img src="img/imgSecu3.jpeg" class="modelo-img card-img-top" alt="Uniforme Deportivo Secundaria">
+                            <div class="card-body text-center d-flex flex-column">
+                                <h5 class="card-title text-primary">Uniforme Deportivo Secundaria</h5>
+                                <p class="card-text"><small class="text-muted">Para la clase de educación física</small></p>
+                                <p class="h5 text-dark mt-auto">$420.00 MXN</p>
+                                <button type="button" class="btn btn-primary btn-block"
+                                    data-nivel="Secundaria" data-modelo="Uniforme Deportivo Secundaria" data-precio="420"
+                                    onclick="abrirCompra(this)">Comprar</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- Modal con el formulario de compra -->
+    <div class="modal fade" id="modalCompra" tabindex="-1" role="dialog" aria-hidden="true">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header bg-azul-rey text-white">
+                    <h5 class="modal-title">Agregar al Carrito</h5>
+                    <button type="button" class="close text-white" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <form id="formularioCompra">
+                    <div class="modal-body">
+                        <p class="mb-1">Modelo seleccionado:</p>
+                        <h5 class="text-primary" id="modeloSeleccionado">-</h5>
+                        <p class="text-muted">Precio unitario: <span id="precioSeleccionado">-</span></p>
+
+                        <!-- Datos ocultos que se mandan al servidor -->
+                        <input type="hidden" id="venta-usuario" name="usuario">
+                        <input type="hidden" id="venta-nivel" name="nivel">
+                        <input type="hidden" id="venta-modelo" name="modelo">
+                        <input type="hidden" id="venta-precio" name="precio">
+
+                        <div class="form-group">
+                            <label for="venta-talla">Talla</label>
+                            <select id="venta-talla" name="talla" class="form-control" required>
+                                <option value="">Seleccione una talla...</option>
+                                <option value="28">Talla 28</option>
+                                <option value="30">Talla 30</option>
+                                <option value="32">Talla 32</option>
+                                <option value="34">Talla 34</option>
+                                <option value="36">Talla 36</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="venta-cantidad">Cantidad</label>
+                            <input type="number" id="venta-cantidad" name="cantidad" class="form-control" min="1" value="1" required>
+                        </div>
+
+                        <p class="h5">Total: <span id="totalCompra" class="text-success">$0.00 MXN</span></p>
+
+                        <div id="mensajeCompra"></div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancelar</button>
+                        <button type="submit" class="btn btn-success">Agregar al Carrito</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <footer class="bg-dark text-white text-center py-3 mt-5">
+        <p class="mb-0">2026 &copy; Uniformes Mariano's</p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/jquery@3.5.1/dist/jquery.slim.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="CONTROLER/carrito.js"></script>
+    <script src="CONTROLER/pwa.js"></script>
+    <script src="CONTROLER/tienda.js"></script>
+</body>
+</html>

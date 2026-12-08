@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <!-- NUEVO (móvil): sin esta etiqueta el teléfono muestra la página como escritorio reducido -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ingreso - Uniformes Mariano's</title>
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#004182">
+    <link rel="icon" href="img/icon-192.png">
+    <link rel="apple-touch-icon" href="img/icon-192.png">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="CSS/login.css">
+</head>
+
+<body class="bg-dark-blue">
+    <!-- MODIFICADO (móvil): menos margen y relleno en pantallas chicas (my-3/p-3), igual que antes desde md -->
+    <div class="container my-3 my-md-5">
+        <div class="card shadow-lg p-3 p-md-4">
+            <!-- MODIFICADO (SP2): las pestañas ya no usan onclick; controler.js lee data-route y cambia el hash (#/login, #/registro) -->
+            <div class="tabs mb-4">
+                <button type="button" class="tab-btn" id="btn-registro" data-route="#/registro">Registro</button>
+                <button type="button" class="tab-btn active" id="btn-login" data-route="#/login">Login</button>
+            </div>
+
+            <!-- MODIFICADO (SP2): ahora inicia oculto (la vista por defecto es #/login); controler.js lo muestra/oculta según el hash -->
+            <div id="form-registro" class="hidden">
+                <h2 class="h4">¡Crea tu cuenta con Mariano's!</h2>
+                <form id="formularioRegistro">
+                    <div class="form-group">
+                        <label>Nombre Completo</label>
+                        <input type="text" class="form-control" name="nombre" required>
+                    </div>
+
+                    <div class="grid-row">
+                        <div class="form-group">
+                            <label for="nacimiento">Fecha de nacimiento</label>
+                            <input type="date" id="nacimiento" name="nacimiento" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="telefono">Teléfono</label>
+                            <input type="tel" id="telefono" name="telefono" placeholder="10 digitos" pattern="[0-9]{10}"
+                                required>
+                        </div>
+
+                    </div>
+                    <div class="grid-row">
+
+                        <div class="form-group">
+                            <label for="educacion">Seleccione el nivel educativo de su hijo/a</label>
+                            <select id="educacion" name="educacion" required>
+                                <option value="">Seleccione uno...</option>
+                                <option value="Kinder">Kinder</option>
+                                <option value="Primaria">Primaria</option>
+                                <option value="Secundaria">Secundaria</option>
+                                <option value="Preparatoria">Preparatoria</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="municipio">Seleccione su municipio</label>
+                            <select id="municipio" name="municipio" required>
+                                <option value="">Seleccione uno...</option>
+                                <option value="Tlaquepaque">Tlaquepaque</option>
+                                <option value="Guadalajara">Guadalajara</option>
+                                <option value="Tonala">Tonala</option>
+                                <option value="Zapotlanejo">Zapotlanejo</option>
+                                <option value="Zapopan">Zapopan</option>
+                                <option value="Otro">Otro</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Correo electrónico</label>
+                        <input type="email" id="email" name="email" placeholder="correo@ejemplo.com" required>
+                    </div>
+
+                    <div class="grid-row">
+                        <div class="form-group">
+                            <label for="nickname">Nickname</label>
+                            <input type="text" id="nickname" name="nickname" minlength="6" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="password">Contraseña</label>
+                            <input type="password" id="password" name="password" minlength="6" required>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-block">Registrar Información</button>
+                </form>
+            </div>
+
+            <div id="form-login" class="text-center">
+                <h2 class="h4">¡Welcome Back!</h2>
+                <img src="img/Usuario.jpg" class="logo-header rounded mx-auto d-block mb-3" alt="Usuario">
+
+                <form id="formularioLogin">
+                    <div class="form-group">
+                        <!-- MODIFICADO (SP2): el login ahora pide correo en lugar de nickname (igual que SP2-1-Web2) -->
+                        <label for="login-email">Correo electrónico</label>
+                        <input type="email" id="login-email" class="form-control" name="email" placeholder="correo@ejemplo.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="login-password">Contraseña</label>
+                        <input type="password" id="login-password" class="form-control" name="password" required>
+                    </div>
+                    <button type="submit" class="btn btn-success btn-block">Entrar</button>
+                </form>
+            </div>
+
+            <div id="message" class="text-center mt-3"></div>
+        </div>
+    </div>
+
+    <!-- Overlay de transicion que se muestra al iniciar sesion correctamente -->
+    <div id="transicion" class="page-transition">
+        <div class="spinner-border text-light" role="status">
+            <span class="sr-only">Cargando...</span>
+        </div>
+        <p>¡Bienvenido! Entrando a tu cuenta...</p>
+    </div>
+
+    <!-- MODIFICADO (SP2): controler.js contiene toda la lógica SPA; se eliminó el script inline showForm() -->
+    <script src="CONTROLER/controler.js"></script>
+    <script src="CONTROLER/carrito.js"></script>
+    <script src="CONTROLER/pwa.js"></script>
+</body>
+
+</html>

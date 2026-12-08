@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<!--Indica que el documento esta escrito en HTML5-->
+<html lang="es">
+<!--Etiqueta raiz del documento, el atributo lang="es" especifica qie su idioma principal es español-->
+
+<head>
+    <meta charset="UTF-8">
+    <!--Define la codificacion de caracteres (UTF-8), necesaria para mostrar acentos especiales-->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Perfil de desarrollador - Bootstrap 4</title>
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#004182">
+    <link rel="icon" href="img/icon-192.png">
+    <link rel="apple-touch-icon" href="img/icon-192.png">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css">
+    <!--Link para los estilos, importa Bootstrap 4.6 desde un CDN-->
+    
+    <!--CAMBIO, Hice las imagenes mas grandes para que cupieran mejor en los nuevos contenedores-->
+    <style>
+        .tech-logo-img {
+            max-width: 100%; /* NUEVO (móvil): no desbordar en pantallas angostas */
+            width: 210px;
+            object-fit: contain;
+        }
+
+        .project-img-custom {
+            width: 220px;
+            height: 220px;
+            object-fit: cover;
+        }
+
+        /* NUEVO (móvil): por debajo de lg la imagen va arriba, centrada y ocupa el ancho de la tarjeta */
+        @media (max-width: 991.98px) {
+            .project-img-custom {
+                display: block;
+                width: calc(100% - 2rem);
+                max-width: 320px;
+                margin: 1rem auto !important;
+            }
+        }
+
+        .bg-azul-rey {
+            background-color: #004182;
+        }
+
+        .logo-header {
+            width: 80px;
+            height: auto;
+            object-fit: contain;
+        }
+
+        /* NUEVO (móvil): título y lema más chicos para que el encabezado no ocupe toda la pantalla */
+        @media (max-width: 575.98px) {
+            header .display-4 {
+                font-size: 1.6rem;
+            }
+
+            header .lead {
+                font-size: 0.9rem;
+            }
+
+            .logo-header {
+                width: 56px;
+            }
+        }
+    </style>
+
+    <!--Tono azul rey clásico-->
+
+</head>
+
+<body class="bg-light text-dark">
+
+    <!--Contenido visible de la pagina-->
+    <header class="bg-azul-rey text-white py-3">
+        <div class="container d-flex align-items-center">
+            <img src="img/LogoLocal.png" class="logo-header mr-3 rounded" alt="Logo">
+
+            <div>
+                <h1 class="display-4">Uniformes Mariano's</h1>
+                <p class="lead mb-0">Trabajamos para brindar al cliente una extensa variedad y tallas en uniformes
+                    escolares a un precio accesible y de buena calidad.</p>
+            </div>
+        </div>
+        <!--Seccion de cabecera: normalmente contiene el logo, titulo o menu principal-->
+    </header>
+
+    <nav class="navbar navbar-expand-lg navbar-dark bg-azul-rey shadow-sm border-top border-secondary">
+        <div class="container">
+            <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNav"
+                aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav mr-auto">
+                    <li class="nav-item active">
+                        <a class="nav-link" href="#">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">Comprar ahora</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">Acerca de nosotros</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">Soporte</a>
+                    </li>
+                </ul>
+                <ul class="navbar-nav ml-auto">
+                    <li class="nav-item">
+                        <a class="btn btn-outline-light font-weight-bold" href="login.html">Ingresar</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container my-5">
+        <section class="bg-white p-4 rounded shadow-sm mb-4">
+            <h2 class="h3 text-secondary border-bottom pb-2">¡Bienvenid@!</h2>
+            <p>Uniformes Marianos es un negocio local ubicado en San Pedro Tlaquepaque, Jalisco, especializado en la
+                confección y venta de uniformes escolares.
+                <br> Desde su apertura en 2007 se ha consolidado como uno de los principales proveedores de la zona,
+                ofreciendo productos originales elaborados directamente en su taller, lo que garantiza calidad y
+                personalización para cada cliente.
+            </p>
+
+        </section>
+
+        <div class="row">
+            <div class="col-12">
+
+                <h2 class="h3 text-secondary mb-3">Selecciona tu nivel escolar:</h2>
+
+                <div class="row">
+
+                    <div class="col-md-4">
+                        <div class="card mb-3 shadow-sm">
+                            <div class="row no-gutters">
+                                <div class="col-12 col-lg-auto"><!-- MODIFICADO (móvil): apilado hasta lg -->
+                                    <img src="img/imgKinder.jpeg" class="project-img-custom m-3 rounded" alt="Kinder">
+                                </div>
+                                <div class="col-12 col-lg">
+                                    <div class="card-body">
+                                        <p class="card-text"><small class="text-muted">Escuela mostrada: DIF</small></p>
+
+                                        <!--NUEVO, Cree un boton que cambia de color usando bootstrap-->
+                                        <button type="button"
+                                            class="btn btn-outline-primary btn-lg btn-block border-0">Kinder
+                                        </button>
+
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!--Se repite para el resto de niveles-->
+                    <div class="col-md-4">
+                        <div class="card mb-3 shadow-sm">
+                            <div class="row no-gutters">
+                                <div class="col-12 col-lg-auto"><!-- MODIFICADO (móvil): apilado hasta lg -->
+                                    <img src="img/imgPrimaria.jpeg" class="project-img-custom m-3 rounded"
+                                        alt="Primaria">
+                                </div>
+                                <div class="col-12 col-lg">
+                                    <div class="card-body">
+                                        <p class="card-text"><small class="text-muted">Escuela mostrada: Silva Romero</small></p>
+                                        <button type="button"
+                                            class="btn btn-outline-primary btn-lg btn-block border-0">Primaria
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-4">
+                        <div class="card mb-3 shadow-sm">
+                            <div class="row no-gutters">
+                                <div class="col-12 col-lg-auto"><!-- MODIFICADO (móvil): apilado hasta lg -->
+                                    <img src="img/imgSecu.jpeg" class="project-img-custom m-3 rounded" alt="Secundaria">
+                                </div>
+                                <div class="col-12 col-lg">
+                                    <div class="card-body">
+                                        <p class="card-text"><small class="text-muted">Escuela mostrada: Sec. 141</small></p>
+                                        <button type="button"
+                                            class="btn btn-outline-primary btn-lg btn-block border-0">Secundaria
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+    </main>
+
+    <footer class="bg-dark text-white py-4 mt-5">
+        <div class="container text-center">
+            <div class="row mb-3">
+                <div class="col-12">
+                    <h5 class="text-light">Ubicación</h5>
+                    <img src="img/ImgLocal.png" class="tech-logo-img m-2 bg-white p-1 rounded" title="Uniformes Marianos" alt="Ubicación">
+                    <p class="mb-0 text-light"><small>Poza Rica 4750A, San Pedrito, 45625 San Pedro Tlaquepaque, Jal.</small></p>
+                </div>
+            </div>
+            <div class="border-top border-secondary pt-3 mt-3">
+                <p class="mb-0">2026 &copy; Fernanda Valeria Torres Chávez & Sebastian Franco Gonzalez</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- NUEVO (móvil): sin estos scripts el botón de las 3 rayitas (navbar-toggler) no despliega el menú -->
+    <script src="https://cdn.jsdelivr.net/npm/jquery@3.5.1/dist/jquery.slim.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="CONTROLER/carrito.js"></script>
+    <script src="CONTROLER/pwa.js"></script>
+</body>
+
+</html>

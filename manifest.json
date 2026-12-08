@@ -1,0 +1,16 @@
+{
+  "name": "Uniformes Mariano's",
+  "short_name": "Mariano's",
+  "description": "Tienda de uniformes escolares: Kinder, Primaria y Secundaria.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#ffffff",
+  "theme_color": "#004182",
+  "lang": "es",
+  "icons": [
+    { "src": "img/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "img/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ]
+}

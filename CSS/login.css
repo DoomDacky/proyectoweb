@@ -1,0 +1,149 @@
+.bg-dark-blue {
+    background-color: #004182;
+    /* Azul oscuro elegante */
+}
+
+/*Estilos para las pestañas*/
+.tabs {
+    display: flex;
+    /*Los botones se muestran en fila*/
+    justify-content: center;
+    margin-bottom: 20px;
+    border-bottom: 2px solid #eee;
+    /*Linea inferior para separar*/
+}
+
+.tab-btn {
+    padding: 10px 20px;
+    /*Espaciado interno*/
+    border: none;
+    background: none;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: bold;
+    color: #888;
+    transition: 0.3s;
+    /*Animacion suave en cambios*/
+}
+
+.tab-btn.active {
+    color: #004182;
+    /*Azul cuando esta activo*/
+    border-bottom: 3px solid #004182;
+}
+
+/*Clase para ocultar formularios*/
+.hidden {
+    display: none;
+}
+
+.form-group {
+    margin-bottom: 15px;
+    display: flex;
+    flex-direction: column;
+}
+
+label {
+    margin-bottom: 5px;
+    font-weight: 600;
+    color: #555;
+}
+
+input,
+select {
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    font-size: 16px;
+}
+
+input:focus,
+select:focus {
+    outline: none;
+    border-color: #004182;
+    box-shadow: 0 0 5px rgba(74, 144, 226, 0.3);
+}
+
+/*Botón de envio*/
+button {
+    width: 100%;
+    padding: 12px;
+    background-color: #004182;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 18px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    margin-top: 10px;
+}
+
+button:hover {
+    background-color: #1463b2;
+}
+
+/*Transicion al iniciar sesion correctamente*/
+.page-transition {
+    position: fixed;
+    inset: 0;
+    background-color: #004182;
+    color: white;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    z-index: 2000;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.6s ease;
+}
+
+.page-transition.show {
+    opacity: 1;
+    pointer-events: all;
+}
+
+.page-transition .spinner-border {
+    width: 3rem;
+    height: 3rem;
+}
+
+.page-transition p {
+    font-size: 1.3rem;
+    font-weight: 600;
+    margin: 0;
+}
+
+
+
+/*Diseño responsivo (Media Queries)*/
+@media (min-width: 768px) {
+
+    /*En pantallas grandes, algunos campos pueden ir en dos columnas*/
+    .grid-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 20px
+    }
+}
+
+/*NUEVO (móvil): ajustes para pantallas de teléfono*/
+.logo-header {
+    max-width: 120px; /*la imagen del usuario no debe desbordar la tarjeta*/
+    height: auto;
+}
+
+@media (max-width: 575.98px) {
+    .tab-btn {
+        flex: 1; /*las dos pestañas se reparten todo el ancho*/
+        padding: 12px 8px;
+        font-size: 15px;
+    }
+
+    .page-transition p {
+        font-size: 1.1rem;
+        padding: 0 20px;
+        text-align: center;
+    }
+}
